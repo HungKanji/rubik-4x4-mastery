@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubik 4x4 3D Mastery — Học Viện 4x4 Từ Cơ Bản Đến Nâng Cao</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="topbar">
+    <div class="brand">
+      <span>🧊 Rubik 4x4 3D Mastery</span>
+      <span class="brand-badge">Zero → Sub-45s</span>
+    </div>
+
+    <div class="topbar-controls">
+      <input id="search-input" class="search-box" type="text" placeholder="🔍 Tìm bài (vd: lấy rác, sát nhau, yau...)" />
+      <div class="progress-pill" title="Tiến độ học lưu tự động trên trình duyệt">
+        <span id="prog-text">0/20 bài (0%)</span>
+        <div class="progress-bar-wrap">
+          <div id="prog-fill" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <button id="btn-theme" class="btn btn-sm" title="Đổi giao diện Sáng / Tối">🌓 Giao diện</button>
+    </div>
+  </header>
+
+  <!-- Bố cục chính -->
+  <div class="app-shell">
+    <!-- Cột mục lục 6 chương -->
+    <aside class="sidebar" id="sidebar-nav"></aside>
+
+    <!-- Cột nội dung bài học 3D -->
+    <main class="main-content">
+      <section class="card">
+        <!-- Đầu bài học -->
+        <div class="lesson-top">
+          <div>
+            <span id="ls-chapter" class="chapter-tag"></span>
+            <h1 id="ls-title" class="lesson-title"></h1>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <button id="btn-mark-done" class="btn">○ Đánh dấu đã học xong</button>
+            <button id="btn-prev-lesson" class="btn btn-sm">← Bài trước</button>
+            <button id="btn-next-lesson" class="btn btn-sm">Bài tiếp →</button>
+          </div>
+        </div>
+
+        <!-- Tab chọn biến thể (ví dụ Cách Đúng vs Cách Sai làm mất cạnh) -->
+        <div id="variant-tabs" class="variant-tabs" style="display:none"></div>
+
+        <!-- Khung Khối 3D + Hướng dẫn từng bước -->
+        <div class="stage-grid">
+          <div class="canvas-box">
+            <canvas id="cubeCanvas"></canvas>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">
+              🖱️ Kéo chuột xoay 360° mọi mặt
+            </div>
+            <div class="cam-bar">
+              <button id="btn-cam-reset" class="btn btn-sm">🎥 Góc chuẩn</button>
+              <button id="btn-cam-back" class="btn btn-sm">🔄 Mặt sau</button>
+              <button id="btn-cam-bottom" class="btn btn-sm">⬇️ Soi đáy</button>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="info-box">
+              <div class="info-label"><span>✋ Cách cầm &amp; Nguyên tắc</span></div>
+              <div id="ls-hold"></div>
+            </div>
+
+            <div class="info-box highlight">
+              <div class="info-label">
+                <span>📍 Diễn giải bước hiện tại</span>
+                <span id="ls-step-count" style="font-family:monospace">Bước 0 / 0</span>
+              </div>
+              <div id="ls-note" style="min-height:44px"></div>
+            </div>
+
+            <div class="info-box">
+              <div class="info-label">
+                <span>🧩 Công thức theo nhịp (Bấm từng ô để nhảy bước)</span>
+                <button id="btn-copy" class="btn btn-sm">📋 Copy công thức</button>
+              </div>
+              <div id="ls-alg-groups"></div>
+            </div>
+
+            <!-- Bộ điều khiển phát -->
+            <div class="player-bar">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button id="btn-start" class="btn">⏮ Đầu</button>
+                <button id="btn-prev" class="btn">◀ Lùi</button>
+                <button id="btn-play" class="btn btn-primary">▶ Tự chạy</button>
+                <button id="btn-next" class="btn" style="border-color:var(--primary)">Bước tiếp ⏭</button>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:8px">
+                <select id="speed-select" class="btn btn-sm">
+                  <option value="620" selected>Tốc độ: Chậm (tập theo)</option>
+                  <option value="360">Tốc độ: Vừa</option>
+                  <option value="200">Tốc độ: Nhanh</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="kbd-hint">
+              ⌨️ Mẹo khi hai tay đang cầm Rubik: Gõ phím <kbd>→</kbd> để qua bước tiếp, <kbd>←</kbd> để lùi lại, <kbd>Space</kbd> để Tự chạy / Tạm dừng.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khung mở rộng (Sơ đồ màu BOY / Sandbox bàn phím 3D / Lộ trình & Máy tính Splits) -->
+      <section id="extra-panel" class="card" style="display:none"></section>
+    </main>
+  </div>
+
+  <script src="cube3d.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
