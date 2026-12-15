@@ -545,5 +545,109 @@ window.CURRICULUM = [
         endNote: '🎉 Chúc bạn sớm chinh phục mốc Sub-45s trên cục 4x4 mới!'
       }
     ]
+  },
+  {
+    chapterId: 'ch7',
+    chapterTitle: 'Chương 7: 6 Ván Giải Mẫu Thực Chiến Từ A–Z',
+    lessons: [
+      {
+        id: '7_1_ex1',
+        title: '7.1 Ví dụ 1 (Cơ bản): Ván chuẩn 2 Nhà Kho & Lấy Rác Thế Mạng',
+        tag: 'Full Solve 65 bước',
+        yaw: -0.56, pitch: 0.48,
+        hold: 'Ván giải trọn vẹn từ khối xáo trộn: <b>Giải 6 tâm</b> → <b>Ghép & cất lên kho trên (lấy rác thế mạng)</b> → <b>Lật x2 giấu xuống kho đáy</b> → <b>R2 + L2E</b> → <b>Giải 3x3</b>.',
+        colorFn: () => 'real',
+        groups: [
+          { label: '1. Giải 6 Tâm chuẩn hệ màu BOY', moves: "Fw U' Fw' Dw Rw' F Rw Lw' U2 Lw U' Rw U2 Rw'".split(' ') },
+          { label: '2. Ghép cặp đầu & Lấy cạnh rác thế mạng lên kho U', moves: "Uw' L' U L Uw U Uw' R U' R' Uw".split(' ') },
+          { label: '3. Lật úp khối x2 giấu xuống đáy & ghép tiếp', moves: "x2 Uw' R U R' Uw".split(' ') },
+          { label: '4. Đưa cạnh từ sau ra trước (R2) + Chốt 2 cạnh cuối', moves: "R2 Uw' R U R' F R' F' R Uw".split(' ') },
+          { label: '5. Giai đoạn 3x3 (F2L → Sune → Ua-Perm)', moves: "x2 R U' R' U R U R' U R U2 R' U' R U' R U R U R U' R' U' R2".split(' ') }
+        ],
+        startNote: 'Khối 4x4 đang bị xáo trộn cả tâm, cạnh và góc. Gõ phím <b>→</b> hoặc bấm <b>▶ Tự chạy</b> để đi xuyên suốt toàn bộ ván giải!',
+        endNote: '✅ Hoàn thành trọn vẹn Ván giải mẫu số 1!'
+      },
+      {
+        id: '7_2_ex2',
+        title: '7.2 Ví dụ 2 (Cơ bản): Phá bẫy Tâm 3-1, Cạnh Ngang/Chéo & OLL Parity',
+        tag: 'Full Solve 75 bước',
+        yaw: -0.54, pitch: 0.48,
+        hold: 'Xử lý 3 cái bẫy hay gặp nhất trong cùng 1 ván: <b>2 tâm cuối lẻ 1 viên (3-1)</b>, <b>2 mảnh cạnh nằm ngang</b>, <b>2 cạnh cuối nằm chéo</b> và <b>OLL Lucas Parity</b>.',
+        colorFn: () => 'real',
+        groups: [
+          { label: '1. Giải 4 tâm đầu & Chốt 2 tâm cuối 3-1 (Sune 2 lớp)', moves: "Fw' R' Fw Dw' Lw U Lw' U Rw U Rw' U Rw U2 Rw'".split(' ') },
+          { label: '2. Bẫy 2 mảnh cùng hàng ngang (Lật cạnh → Ghép & thế rác)', moves: "R U R' F R' F' R Uw' R U' R' Uw L2 R2".split(' ') },
+          { label: '3. Bẫy 2 cạnh cuối nằm chéo (Lật cạnh phải → L2E)', moves: "R U R' F R' F' R Uw' R U R' F R' F' R Uw".split(' ') },
+          { label: '4. F2L → Lucas OLL Parity → Chốt mặt Vàng', moves: "R U R' U' Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw' U R U R' U R U2 R'".split(' ') }
+        ],
+        startNote: 'Cả 6 tâm đều đang bị xáo trộn (0/6 tâm). Xem cách bóc tách từng bẫy một để về đích!',
+        endNote: '✅ Hoàn thành trọn vẹn Ván giải mẫu số 2!'
+      },
+      {
+        id: '7_3_ex3',
+        title: '7.3 Ví dụ 3 (Trung cấp): Ván Double Parity — OLL + PLL Sát Nhau',
+        tag: 'Full Solve 57 bước',
+        yaw: -0.56, pitch: 0.48,
+        hold: 'Kết hợp mẹo <b>3 cạnh cuối vòng tròn (5 bước)</b> và cách bình tĩnh hóa giải khi dính liên tiếp <b>OLL Parity</b> lẫn <b>PLL Parity 2 cạnh sát nhau</b>.',
+        colorFn: () => 'real',
+        groups: [
+          { label: '1. Giải 6 tâm & Ghép 3 cạnh cuối vòng tròn (5 bước)', moves: "Fw U2 Fw' Dw' Rw U2 Rw' U Uw' R U' R' Uw".split(' ') },
+          { label: '2. Nhét F2L & Xử lý lỗi 1: OLL Lucas Parity', moves: "L' U' L U Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'".split(' ') },
+          { label: '3. Lật góc Vàng (Sune) → Lộ ra 2 cạnh sát nhau bị sai', moves: "R U R' U R U2 R' U2".split(' ') },
+          { label: '4. Xử lý lỗi 2: PLL Parity đổi 2 cạnh sát nhau (Trước ↔ Phải)', moves: "R U R' U' 2R2 U2 2R2 Uw2 2R2 Uw2 U' R U' R'".split(' ') }
+        ],
+        startNote: 'Ván đấu xui nhất trên 4x4: dính cả hai loại Parity trong cùng một lượt giải!',
+        endNote: '✅ Đã hóa giải gọn gàng ván Double Parity!'
+      },
+      {
+        id: '7_4_ex4',
+        title: '7.4 Ví dụ 4 (Yau Ván 1): Luồng Yau Chuẩn & Dây Chuyền 3-2-3',
+        tag: 'Yau Solve 61 bước',
+        yaw: 0.56, pitch: 0.46,
+        hold: 'Luồng giải tốc độ cao: <b>2 tâm Trắng-Vàng</b> → <b>Cầm Trắng bên Trái ghép 3 cạnh Cross chừa khe trống</b> → <b>4 tâm giữa (Rw & U)</b> → <b>Khóa Cross đáy</b> → <b>Ghép 3-2-3</b> → <b>F2L + PLL Parity đối</b>.',
+        colorFn: () => 'real',
+        groups: [
+          { label: '1. Giải Trắng-Vàng & Gắn 3 cạnh Cross bên Trái (chừa khe UL)', moves: "Uw R U' Uw' Rw U2 Rw' z Rw U' Rw' F' Rw' U' F'".split(' ') },
+          { label: '2. Giải 4 tâm giữa qua khe trống (3 cạnh Trắng đứng im)', moves: "Rw U Rw' U Rw U2 Rw'".split(' ') },
+          { label: '3. Đặt Trắng xuống đáy & Khóa cạnh Cross thứ 4', moves: "z' Uw' R U' R' Uw U F2".split(' ') },
+          { label: '4. Ghép dây chuyền 3-2-3 (1 lần trượt ăn 3 cặp)', moves: "Uw' R U' R' U' R' U R Uw".split(' ') },
+          { label: '5. F2L → OLL → PLL Parity 2 cạnh đối diện', moves: "R U' R' U2 R U R' R U R' U R U2 R' U 2R2 U2 2R2 Uw2 2R2 Uw2 U2".split(' ') }
+        ],
+        startNote: 'Xem cách Yau Method xây xong toàn bộ Cross Trắng trước khi ghép 8 cạnh cuối!',
+        endNote: '✅ Hoàn thành ván thực chiến Yau Method số 1!'
+      },
+      {
+        id: '7_5_ex5',
+        title: '7.5 Ví dụ 5 (Yau Ván 2): Tuyệt Kỹ Đảo Chiều F\' U F & 2 Góc Sát Nhau',
+        tag: 'Yau Solve 67 bước',
+        yaw: 0.56, pitch: 0.46,
+        hold: 'Áp dụng mẹo nhét <b><code>F\' U F</code></b> để tự đảo chiều mảnh cạnh ngược trong <code>3-2-3</code> (khỏi tốn 7 bước lật cạnh), và chốt ca tầng 4 tráo <b>2 góc trước mặt</b>.',
+        colorFn: () => 'real',
+        groups: [
+          { label: '1. Giải 2 tâm đầu, 3 cạnh Cross Yau & 4 tâm giữa', moves: "Uw' F Uw Rw U2 Rw' z Rw U Rw' D' Rw U2 Rw' U' Rw U Rw'".split(' ') },
+          { label: '2. Khóa Cross đáy & Nhét F\' U F đảo chiều cạnh không cần Flip', moves: "z' U2 F2 Uw' F' U F Uw".split(' ') },
+          { label: '3. Chốt 3 cạnh cuối (5 bước) + F2L + OLL', moves: "Uw' R U' R' Uw L' U2 L U L' U' L R U R' U R U2 R'".split(' ') },
+          { label: '4. Gỡ 2 góc sát nhau trước mặt (PLL Parity + U + T-Perm + U)', moves: "2R2 U2 2R2 Uw2 2R2 Uw2 U R U R' U' R' F R2 U' R' U' R U R' F' U".split(' ') }
+        ],
+        startNote: 'Chú ý ở Nhịp 2: cách dùng F\' U F tiết kiệm 7 bước xoay mà vẫn giữ nguyên Cross dưới đáy!',
+        endNote: '✅ Hoàn thành ván thực chiến Yau Method số 2!'
+      },
+      {
+        id: '7_6_ex6',
+        title: '7.6 Ví dụ 6 (Yau Ván 3): Tối Ưu Sub-45s & Phá Thế 2 Góc Chéo Nhau',
+        tag: 'Yau Solve 78 bước',
+        yaw: 0.56, pitch: 0.46,
+        hold: 'Ván tổng kết phong cách Sub-45s: cuốn chiếu <b>Half-centers</b>, chạy <b>3-2-3</b> liên hoàn và xử gọn thế khó <b>2 góc chéo nhau bị tráo</b> bằng Y-Perm + đổi 2 cạnh sát nhau.',
+        colorFn: () => 'real',
+        groups: [
+          { label: '1. Giải 2 tâm đầu, 3 cạnh Cross & Half-Centers', moves: "Uw R' Uw' Lw' U2 Lw z F' Rw' D Rw U' Rw' U2 Rw U Rw'".split(' ') },
+          { label: '2. Đóng Cross đáy & Chạy liên hoàn 3-2-3', moves: "z' U' F2 Uw' R U' R' U' R' U R Uw".split(' ') },
+          { label: '3. Giải F2L & Mặt Vàng → Phát hiện 2 góc chéo bị tráo', moves: "R U2 R' U' R U R' U' R U R' U R U2 R' U'".split(' ') },
+          { label: '4. Y-Perm khóa 4 góc + Đổi 2 cạnh sát nhau', moves: "F R U' R' U' R U R' F' R U R' U' R' F R F' U2 R U R' U' 2R2 U2 2R2 Uw2 2R2 Uw2 U' R U' R' U2".split(' ') }
+        ],
+        startNote: 'Ván tổng kết toàn bộ kỹ năng từ đầu khóa học đến trình độ Sub-45s!',
+        endNote: '🏆 Chúc mừng bạn đã chinh phục trọn bộ 6 ván giải mẫu thực chiến Rubik 4x4!'
+      }
+    ]
   }
 ];

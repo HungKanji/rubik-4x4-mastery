@@ -22,56 +22,96 @@
           <div id="prog-fill" class="progress-bar-fill" style="width: 0%"></div>
         </div>
       </div>
-      <button id="btn-toggle-video" class="btn btn-primary btn-sm" title="Xem video hướng dẫn 3D có thuyết minh tiếng Việt">🎬 Video 3D (8:11)</button>
+      <button id="btn-vid-theory" class="btn btn-sm" style="border-color:var(--primary)" title="Xem video lý thuyết 6 chương">🎬 Video Lý Thuyết (8:11)</button>
+      <button id="btn-vid-examples" class="btn btn-primary btn-sm" title="Xem 6 ván giải mẫu thực chiến từ A-Z">🔥 Video 6 Ví Dụ (5:31)</button>
       <button id="btn-theme" class="btn btn-sm" title="Đổi giao diện Sáng / Tối">🌓 Giao diện</button>
     </div>
   </header>
 
-  <!-- Khung Video Hướng Dẫn 3D có thuyết minh & tua nhanh từng chương -->
+  <!-- Khung Video Hướng Dẫn 3D (hỗ trợ chuyển đổi cả 2 tập: Lý thuyết & 6 Ví dụ thực chiến) -->
   <div id="video-drawer" style="max-width:1360px;margin:16px auto 0;padding:0 20px;display:none">
     <div class="card" style="display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start">
       <div>
-        <video id="tutorial-video" controls preload="metadata" style="width:100%;border-radius:10px;background:#000;border:1px solid var(--border)" src="rubik_4x4_3d_huong_dan.mp4"></video>
+        <video id="tutorial-video" controls preload="metadata" style="width:100%;border-radius:10px;background:#000;border:1px solid var(--border)" src="rubik_4x4_3d_6_vi_du_thuc_chien.mp4"></video>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong style="font-size:15px">🎬 Video 3D Hướng Dẫn Toàn Tập (Có Lồng Tiếng)</strong>
+          <strong id="video-drawer-title" style="font-size:15px">🔥 Video 3D: 6 Ván Giải Mẫu Thực Chiến Từ A–Z</strong>
           <button id="btn-close-video" class="btn btn-sm">✕ Đóng</button>
         </div>
         <div style="font-size:12px;color:var(--muted)">Bấm vào mốc bên dưới để tua thẳng tới phần bạn cần xem:</div>
-        <div id="video-chapters" style="display:flex;flex-direction:column;gap:5px;max-height:290px;overflow-y:auto">
-          <button class="btn" style="justify-content:flex-start" data-seek="0">0:00 — Mở đầu &amp; Tổng quan 6 phần</button>
-          <button class="btn" style="justify-content:flex-start" data-seek="21.8">0:22 — Phần 1: Hệ màu chuẩn BOY &amp; Ký hiệu xoay 4x4</button>
-          <button class="btn" style="justify-content:flex-start" data-seek="82.8">1:23 — Phần 2: Giải 6 Tâm &amp; Chốt 2 tâm cuối (3-1)</button>
-          <button class="btn" style="justify-content:flex-start" data-seek="126.1">2:06 — Phần 3: Bàn thớt vs 2 Nhà kho (Chống mất cạnh)</button>
-          <button class="btn" style="justify-content:flex-start;border-color:var(--primary)" data-seek="154.9">2:35 — ⭐ Kỹ thuật Lấy Cạnh Rác Thế Mạng (Đúng vs Sai)</button>
-          <button class="btn" style="justify-content:flex-start" data-seek="221.5">3:41 — Đầy kho lật úp khối (x2) &amp; 4 cặp cuối (R2 + L2E)</button>
-          <button class="btn" style="justify-content:flex-start" data-seek="258.5">4:18 — Phần 4: OLL Parity (Lucas Parity + Thần chú)</button>
-          <button class="btn" style="justify-content:flex-start" data-seek="292.9">4:53 — PLL Parity: 2 cạnh đối, 2 cạnh sát nhau, 4 cạnh &amp; 2 góc</button>
-          <button class="btn" style="justify-content:flex-start" data-seek="379.3">6:19 — Phần 5: Nâng cao Yau Method &amp; Ghép dây chuyền 3-2-3</button>
-          <button class="btn" style="justify-content:flex-start" data-seek="452.7">7:33 — Phần 6: Lộ trình luyện tập 4 chặng lên Sub-45s</button>
-        </div>
+        <div id="video-chapters" style="display:flex;flex-direction:column;gap:5px;max-height:290px;overflow-y:auto"></div>
       </div>
     </div>
   </div>
   <script>
     (function(){
+      const VIDEOS = {
+        theory: {
+          src: 'rubik_4x4_3d_huong_dan.mp4',
+          title: '🎬 Tập 1: Video 3D Lý Thuyết Toàn Tập (8:11)',
+          chapters: [
+            [0, '0:00 — Mở đầu & Tổng quan 6 phần'],
+            [21.8, '0:22 — Phần 1: Hệ màu chuẩn BOY & Ký hiệu xoay 4x4'],
+            [82.8, '1:23 — Phần 2: Giải 6 Tâm & Chốt 2 tâm cuối (3-1)'],
+            [126.1, '2:06 — Phần 3: Bàn thớt vs 2 Nhà kho (Chống mất cạnh)'],
+            [154.9, '2:35 — ⭐ Kỹ thuật Lấy Cạnh Rác Thế Mạng (Đúng vs Sai)'],
+            [221.5, '3:41 — Đầy kho lật úp khối (x2) & 4 cặp cuối (R2 + L2E)'],
+            [258.5, '4:18 — Phần 4: OLL Parity (Lucas Parity + Thần chú)'],
+            [292.9, '4:53 — PLL Parity: 2 cạnh đối, 2 cạnh sát nhau, 4 cạnh & 2 góc'],
+            [379.3, '6:19 — Phần 5: Nâng cao Yau Method & Ghép dây chuyền 3-2-3'],
+            [452.7, '7:33 — Phần 6: Lộ trình luyện tập 4 chặng lên Sub-45s']
+          ]
+        },
+        examples: {
+          src: 'rubik_4x4_3d_6_vi_du_thuc_chien.mp4',
+          title: '🔥 Tập 2: 6 Ván Giải Mẫu Thực Chiến Từ A–Z (5:31)',
+          chapters: [
+            [0, '0:00 — Mở đầu chuyên đề 6 ví dụ thực chiến'],
+            [12.3, '0:12 — Ví dụ 1 (Cơ bản): Ván chuẩn 2 Nhà kho & Lấy rác thế mạng'],
+            [72.3, '1:12 — Ví dụ 2 (Cơ bản): Phá bẫy Tâm 3-1, Cạnh ngang/chéo & OLL Parity'],
+            [123.3, '2:03 — Ví dụ 3 (Trung cấp): Ván Double Parity (OLL + PLL sát nhau)'],
+            [170.8, '2:51 — Ví dụ 4 (Yau Ván 1): Luồng Yau chuẩn & Dây chuyền 3-2-3'],
+            [228.8, '3:49 — Ví dụ 5 (Yau Ván 2): Tuyệt kỹ F\' U F & Gỡ 2 góc sát nhau'],
+            [274.4, '4:34 — Ví dụ 6 (Yau Ván 3): Tối ưu Sub-45s & Phá thế 2 góc chéo']
+          ]
+        }
+      };
       const drawer = document.getElementById('video-drawer');
       const vid = document.getElementById('tutorial-video');
-      document.getElementById('btn-toggle-video').addEventListener('click', () => {
-        const show = drawer.style.display === 'none';
-        drawer.style.display = show ? 'block' : 'none';
-        if (!show) vid.pause();
-      });
+      const titleEl = document.getElementById('video-drawer-title');
+      const chWrap = document.getElementById('video-chapters');
+      let curKey = null;
+
+      function openVideo(key) {
+        if (drawer.style.display === 'block' && curKey === key) {
+          drawer.style.display = 'none';
+          vid.pause();
+          return;
+        }
+        curKey = key;
+        const cfg = VIDEOS[key];
+        if (!vid.getAttribute('src').endsWith(cfg.src)) {
+          vid.src = cfg.src;
+        }
+        titleEl.textContent = cfg.title;
+        chWrap.innerHTML = '';
+        cfg.chapters.forEach(([sec, label]) => {
+          const b = document.createElement('button');
+          b.className = 'btn';
+          b.style.justifyContent = 'flex-start';
+          b.textContent = label;
+          b.addEventListener('click', () => { vid.currentTime = sec; vid.play(); });
+          chWrap.appendChild(b);
+        });
+        drawer.style.display = 'block';
+      }
+
+      document.getElementById('btn-vid-theory').addEventListener('click', () => openVideo('theory'));
+      document.getElementById('btn-vid-examples').addEventListener('click', () => openVideo('examples'));
       document.getElementById('btn-close-video').addEventListener('click', () => {
         drawer.style.display = 'none';
         vid.pause();
-      });
-      document.querySelectorAll('#video-chapters button[data-seek]').forEach(b => {
-        b.addEventListener('click', () => {
-          vid.currentTime = parseFloat(b.dataset.seek);
-          vid.play();
-        });
       });
     })();
   </script>
