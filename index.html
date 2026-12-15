@@ -22,9 +22,59 @@
           <div id="prog-fill" class="progress-bar-fill" style="width: 0%"></div>
         </div>
       </div>
+      <button id="btn-toggle-video" class="btn btn-primary btn-sm" title="Xem video hướng dẫn 3D có thuyết minh tiếng Việt">🎬 Video 3D (8:11)</button>
       <button id="btn-theme" class="btn btn-sm" title="Đổi giao diện Sáng / Tối">🌓 Giao diện</button>
     </div>
   </header>
+
+  <!-- Khung Video Hướng Dẫn 3D có thuyết minh & tua nhanh từng chương -->
+  <div id="video-drawer" style="max-width:1360px;margin:16px auto 0;padding:0 20px;display:none">
+    <div class="card" style="display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start">
+      <div>
+        <video id="tutorial-video" controls preload="metadata" style="width:100%;border-radius:10px;background:#000;border:1px solid var(--border)" src="rubik_4x4_3d_huong_dan.mp4"></video>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:15px">🎬 Video 3D Hướng Dẫn Toàn Tập (Có Lồng Tiếng)</strong>
+          <button id="btn-close-video" class="btn btn-sm">✕ Đóng</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted)">Bấm vào mốc bên dưới để tua thẳng tới phần bạn cần xem:</div>
+        <div id="video-chapters" style="display:flex;flex-direction:column;gap:5px;max-height:290px;overflow-y:auto">
+          <button class="btn" style="justify-content:flex-start" data-seek="0">0:00 — Mở đầu &amp; Tổng quan 6 phần</button>
+          <button class="btn" style="justify-content:flex-start" data-seek="21.8">0:22 — Phần 1: Hệ màu chuẩn BOY &amp; Ký hiệu xoay 4x4</button>
+          <button class="btn" style="justify-content:flex-start" data-seek="82.8">1:23 — Phần 2: Giải 6 Tâm &amp; Chốt 2 tâm cuối (3-1)</button>
+          <button class="btn" style="justify-content:flex-start" data-seek="126.1">2:06 — Phần 3: Bàn thớt vs 2 Nhà kho (Chống mất cạnh)</button>
+          <button class="btn" style="justify-content:flex-start;border-color:var(--primary)" data-seek="154.9">2:35 — ⭐ Kỹ thuật Lấy Cạnh Rác Thế Mạng (Đúng vs Sai)</button>
+          <button class="btn" style="justify-content:flex-start" data-seek="221.5">3:41 — Đầy kho lật úp khối (x2) &amp; 4 cặp cuối (R2 + L2E)</button>
+          <button class="btn" style="justify-content:flex-start" data-seek="258.5">4:18 — Phần 4: OLL Parity (Lucas Parity + Thần chú)</button>
+          <button class="btn" style="justify-content:flex-start" data-seek="292.9">4:53 — PLL Parity: 2 cạnh đối, 2 cạnh sát nhau, 4 cạnh &amp; 2 góc</button>
+          <button class="btn" style="justify-content:flex-start" data-seek="379.3">6:19 — Phần 5: Nâng cao Yau Method &amp; Ghép dây chuyền 3-2-3</button>
+          <button class="btn" style="justify-content:flex-start" data-seek="452.7">7:33 — Phần 6: Lộ trình luyện tập 4 chặng lên Sub-45s</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const drawer = document.getElementById('video-drawer');
+      const vid = document.getElementById('tutorial-video');
+      document.getElementById('btn-toggle-video').addEventListener('click', () => {
+        const show = drawer.style.display === 'none';
+        drawer.style.display = show ? 'block' : 'none';
+        if (!show) vid.pause();
+      });
+      document.getElementById('btn-close-video').addEventListener('click', () => {
+        drawer.style.display = 'none';
+        vid.pause();
+      });
+      document.querySelectorAll('#video-chapters button[data-seek]').forEach(b => {
+        b.addEventListener('click', () => {
+          vid.currentTime = parseFloat(b.dataset.seek);
+          vid.play();
+        });
+      });
+    })();
+  </script>
 
   <!-- Bố cục chính -->
   <div class="app-shell">
