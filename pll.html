@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên Đề Nhận Diện PLL 3x3 Trên 4x4 &amp; Luyện Mắt Thực Chiến</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .mode-tab {
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-tab.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
+    }
+    .rule-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+    }
+    .mini-row {
+      display: inline-flex;
+      gap: 3px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      background: #141720;
+      vertical-align: middle;
+    }
+    .mini-sq {
+      width: 15px;
+      height: 15px;
+      border-radius: 2.5px;
+    }
+    .dual-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      align-items: center;
+      justify-items: center;
+    }
+    @media (max-width: 640px) {
+      .dual-stage { grid-template-columns: 1fr; }
+    }
+    .pll-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .pll-grid { grid-template-columns: 1fr; }
+      #quiz-layout { grid-template-columns: 1fr !important; }
+    }
+    .case-list-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      max-height: 690px;
+      overflow-y: auto;
+    }
+    .case-row-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      margin-bottom: 5px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      transition: all 0.12s;
+    }
+    .case-row-btn:hover { border-color: var(--primary); }
+    .case-row-btn.active {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .case-row-btn.ghost-item.active {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--danger);
+    }
+    .rim-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (max-width: 600px) {
+      .rim-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .rim-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .ans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 7px;
+    }
+    .ans-btn {
+      padding: 9px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .ans-btn:hover { border-color: var(--primary); background: var(--card-hover); }
+    .ans-btn.correct { background: rgba(34,197,94,0.22); border-color: var(--success); color: var(--success); }
+    .ans-btn.wrong { background: rgba(239,68,68,0.22); border-color: var(--danger); color: var(--danger); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="index.html" class="btn btn-sm" style="text-decoration:none">← Về 7 Chương Học</a>
+      <span>👁️ Giải Mã Nhận Diện PLL 3x3 Trên 4x4</span>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="mode-switch">
+        <button id="tab-dict" class="mode-tab active">📘 Soi 3D Song Song (27 Thế)</button>
+        <button id="tab-quiz" class="mode-tab">🎯 Game Luyện Mắt Thực Chiến</button>
+      </div>
+      <button id="btn-theme" class="btn btn-sm">🌓 Giao diện</button>
+    </div>
+  </header>
+
+  <div style="max-width:1360px;margin:0 auto;padding:18px 20px;display:flex;flex-direction:column;gap:16px">
+    <!-- Bảng 4 Quy Tắc Vàng chuyển hệ mắt nhìn 3x3 -> 4x4 -->
+    <section class="card" style="padding:14px 16px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <strong style="font-size:14px">🧠 Tại sao nhìn PLL trên 4x4 bị "loạn khối"? Đây là 4 quy tắc dịch mắt nhìn từ 3x3 sang 4x4:</strong>
+        <label class="btn btn-sm" style="border-color:var(--primary);cursor:pointer">
+          <input id="chk-xray" type="checkbox" checked style="accent-color:var(--primary)" />
+          👁️ Bật Kính Lọc Khối (Tự làm mờ cặp cạnh lẻ ở giữa)
+        </label>
+      </div>
+      <div class="rule-grid">
+        <div class="rule-card">
+          <div style="font-weight:700;color:var(--danger);margin-bottom:4px">1. BƠ ĐI cặp 2-ô ở giữa!</div>
+          <div class="mini-row">
+            <span class="mini-sq" style="background:#2563EB;opacity:0.35"></span>
+            <span class="mini-sq" style="background:#DC2626;opacity:0.35"></span>
+            <span class="mini-sq" style="background:#DC2626;opacity:0.35"></span>
+            <span class="mini-sq" style="background:#22C55E;opacity:0.35"></span>
+          </div>
+          <p style="margin:6px 0 0;color:var(--muted)">2 ô giữa <b>luôn cùng màu</b> (vì cạnh đã ghép xong). Đó <b>KHÔNG phải Block</b>! Nhìn thấy <code>X [Đỏ-Đỏ] L</code> phải coi là <b>3 viên rời rạc</b>.</p>
+        </div>
+
+        <div class="rule-card">
+          <div style="font-weight:700;color:var(--warning);margin-bottom:4px">2. Đèn pha = 2 ô MÉP NGOÀI</div>
+          <div class="mini-row">
+            <span class="mini-sq" style="background:#DC2626;outline:1.5px solid #fff"></span>
+            <span class="mini-sq" style="background:#22C55E;opacity:0.3"></span>
+            <span class="mini-sq" style="background:#22C55E;opacity:0.3"></span>
+            <span class="mini-sq" style="background:#DC2626;outline:1.5px solid #fff"></span>
+          </div>
+          <p style="margin:6px 0 0;color:var(--muted)">Trên 4x4, 2 viên góc cùng màu bị <b>banh rộng cách nhau 2 ô giữa</b> (<code>Đỏ - Lá - Lá - Đỏ</code>). Chỉ nhìn 2 mép ngoài cùng!</p>
+        </div>
+
+        <div class="rule-card">
+          <div style="font-weight:700;color:var(--primary);margin-bottom:4px">3. Block nhỏ = Phải đủ 3 Ô!</div>
+          <div class="mini-row">
+            <span class="mini-sq" style="background:#DC2626;outline:1.5px solid #fff"></span>
+            <span class="mini-sq" style="background:#DC2626;outline:1.5px solid #fff"></span>
+            <span class="mini-sq" style="background:#DC2626;outline:1.5px solid #fff"></span>
+            <span class="mini-sq" style="background:#22C55E;opacity:0.3"></span>
+          </div>
+          <p style="margin:6px 0 0;color:var(--muted)">Khối <code>1x2</code> của 3x3 (1 góc + 1 cạnh) lên 4x4 dài thành <b>thanh 3 ô tính từ góc</b>. <b>Đừng nhầm thanh 3 ô này là mặt đã giải!</b></p>
+        </div>
+
+        <div class="rule-card">
+          <div style="font-weight:700;color:var(--success);margin-bottom:4px">4. Full Mặt = Kín cả 4 Ô!</div>
+          <div class="mini-row">
+            <span class="mini-sq" style="background:#DC2626;outline:1.5px solid #fff"></span>
+            <span class="mini-sq" style="background:#DC2626;outline:1.5px solid #fff"></span>
+            <span class="mini-sq" style="background:#DC2626;outline:1.5px solid #fff"></span>
+            <span class="mini-sq" style="background:#DC2626;outline:1.5px solid #fff"></span>
+          </div>
+          <p style="margin:6px 0 0;color:var(--muted)">Mặt hoàn chỉnh của U, F, J-Perm bắt buộc phải đủ <b>4 ô cùng màu</b>. Nếu có 1 Đèn pha mà <b>0 Khối 3-ô nào</b> → <b>100% Parity!</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: TỪ ĐIỂN SOI SONG SONG 3D ==================== -->
+    <div id="view-dict" class="pll-grid">
+      <!-- Cột trái: Bộ lọc & Danh sách 27 thế -->
+      <aside class="case-list-box">
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px" id="cat-filters">
+          <button data-cat="all" class="btn btn-sm btn-primary">Tất cả (27)</button>
+          <button data-cat="rg" class="btn btn-sm">R &amp; G (6)</button>
+          <button data-cat="one_hl" class="btn btn-sm">T/F/J/A (6)</button>
+          <button data-cat="zero_hl" class="btn btn-sm">0 Đèn pha (5)</button>
+          <button data-cat="four_hl" class="btn btn-sm">4 Đèn pha (4)</button>
+          <button data-cat="ghost" class="btn btn-sm" style="border-color:var(--danger);color:var(--danger)">🚨 PLL Ma (6)</button>
+        </div>
+        <div id="dict-list"></div>
+      </aside>
+
+      <!-- Cột phải: Sân khấu đôi 3x3 <-> 4x4 -->
+      <section class="card" style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div>
+            <span id="d-badge" class="chapter-tag"></span>
+            <h2 id="d-title" style="margin:0;font-size:20px;font-weight:800"></h2>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button id="d-cam-front" class="btn btn-sm">🎥 Góc chuẩn</button>
+            <button id="d-cam-back" class="btn btn-sm">🔄 Soi mặt sau</button>
+          </div>
+        </div>
+
+        <!-- Khung 3D đôi đồng bộ -->
+        <div class="dual-stage">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <span style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px">3x3 GỐC (3 ô / mặt)</span>
+            <canvas id="dict-c3" style="width:215px;height:215px;cursor:grab;touch-action:none"></canvas>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <span style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px">4x4 TƯƠNG ỨNG (4 ô / mặt — Kéo xoay đồng bộ)</span>
+            <canvas id="dict-c4" style="width:235px;height:235px;cursor:grab;touch-action:none"></canvas>
+          </div>
+        </div>
+
+        <!-- Băng rôn phân tích 4 mặt L - F - R - B -->
+        <div class="info-box highlight">
+          <div class="info-label">
+            <span>🔍 Dấu hiệu nhận diện nhanh trên 4x4</span>
+            <span id="d-sig" style="color:var(--primary);font-family:monospace"></span>
+          </div>
+          <div id="d-tip" style="margin-bottom:8px"></div>
+          <div id="d-rim" class="rim-grid"></div>
+        </div>
+
+        <!-- Công thức chuẩn an toàn cho 4x4 & Điều khiển từng bước -->
+        <div class="info-box">
+          <div class="info-label">
+            <span>🧩 Công thức chuẩn trên 4x4 (Không làm vỡ tâm)</span>
+            <span id="d-step-txt" style="font-family:monospace">Bước 0 / 0</span>
+          </div>
+          <div id="d-tokens" style="display:flex;flex-wrap:wrap;gap:5px;margin:8px 0"></div>
+          <div class="player-bar">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button id="d-reset" class="btn">⏮ Đầu</button>
+              <button id="d-prev" class="btn">◀ Lùi</button>
+              <button id="d-play" class="btn btn-primary">▶ Giải mẫu đồng bộ</button>
+              <button id="d-next" class="btn" style="border-color:var(--primary)">Bước tiếp ⏭</button>
+            </div>
+            <button id="d-copy" class="btn btn-sm">📋 Copy công thức</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: GAME LUYỆN PHẢN XẠ NHẬN DIỆN ==================== -->
+    <div id="view-quiz" style="display:none">
+      <section class="card" style="display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start" id="quiz-layout">
+        <!-- Cột trái: Khối 4x4 bí ẩn -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+          <div class="canvas-box" style="width:100%">
+            <div style="display:flex;justify-content:space-between;width:100%;font-size:12px;color:var(--muted);margin-bottom:4px">
+              <span>Xoay chuột ngó các mặt bên:</span>
+              <span id="q-timer" style="font-family:monospace;font-weight:700;color:var(--primary)">0.0s</span>
+            </div>
+            <canvas id="quiz-c4" style="width:255px;height:255px;cursor:grab;touch-action:none"></canvas>
+            <div class="cam-bar">
+              <button id="q-rot-l" class="btn btn-sm">⟲ Ngó mặt Trái</button>
+              <button id="q-rot-f" class="btn btn-sm">🎥 Mặt Trước</button>
+              <button id="q-rot-r" class="btn btn-sm">⟳ Ngó mặt Phải</button>
+            </div>
+          </div>
+
+          <!-- Khối 3x3 đáp án hiện ra sau khi trả lời -->
+          <div id="q-reveal-box" class="canvas-box" style="width:100%;display:none">
+            <span style="font-size:11px;font-weight:700;color:var(--muted)">ĐỐI CHIẾU TRÊN 3x3 GỐC:</span>
+            <canvas id="quiz-c3" style="width:165px;height:165px"></canvas>
+          </div>
+        </div>
+
+        <!-- Cột phải: Bảng nút bấm chọn PLL -->
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="font-size:13px;font-weight:700">Chế độ tập:</span>
+              <select id="q-pool" class="btn btn-sm">
+                <option value="all">Thực chiến 100% (21 PLL + Dò Parity Ma)</option>
+                <option value="rg_only">Chỉ luyện R-Perm, G-Perm &amp; Parity nhái</option>
+                <option value="parity_check">Phản xạ 2 giây: PLL 3x3 Thật vs Parity Ma</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:10px;font-size:13px;font-weight:700">
+              <span>Đúng: <span id="q-score" style="color:var(--success)">0/0</span></span>
+              <span>Chuỗi 🔥: <span id="q-streak" style="color:var(--warning)">0</span></span>
+            </div>
+          </div>
+
+          <div id="q-feedback" class="info-box highlight">
+            <b>Câu hỏi đang chờ:</b> Hãy kéo xoay khối 4x4 bên trái (chú ý đếm <b>Đèn pha</b>, <b>Thanh Full 4-ô</b> và <b>Khối 3-ô</b>, bơ đi cặp 2-ô lẻ ở giữa!) rồi chọn đúng tên PLL bên dưới:
+          </div>
+
+          <!-- Lưới đáp án đầy đủ -->
+          <div id="q-answers-full" style="display:flex;flex-direction:column;gap:10px">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px">NHÓM 4 ĐÈN PHA (GÓC ĐÃ ĐÚNG) &amp; 0 ĐÈN PHA (GÓC CHÉO):</div>
+              <div class="ans-grid" id="ans-row-1"></div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px">NHÓM 1 ĐÈN PHA (T, F, J, A, R, G):</div>
+              <div class="ans-grid" id="ans-row-2"></div>
+            </div>
+            <div>
+              <button data-ans="PARITY" class="ans-btn" style="width:100%;border-color:var(--danger);color:var(--danger);font-size:14px;padding:11px">
+                🚨 KHÔNG PHẢI PLL 3x3 — ĐÂY LÀ PLL PARITY (PLL MA)!
+              </button>
+            </div>
+          </div>
+
+          <!-- Lưới đáp án 2 nút nhanh (Thật vs Ma) -->
+          <div id="q-answers-binary" style="display:none;grid-template-columns:1fr 1fr;gap:12px">
+            <button data-bin="REAL" class="ans-btn" style="padding:18px;font-size:15px;border-color:var(--success)">
+              ✅ PLL 3x3 THẬT (Giải luôn được)
+            </button>
+            <button data-bin="PARITY" class="ans-btn" style="padding:18px;font-size:15px;border-color:var(--danger)">
+              🚨 PLL MA — DÍNH PARITY!
+            </button>
+          </div>
+
+          <div style="display:flex;gap:10px">
+            <button id="q-next-btn" class="btn btn-primary" style="padding:9px 18px">🎲 Sinh khối 4x4 tiếp theo →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_THEME = 'rubik4x4_theme_v1';
+      if (localStorage.getItem(STORAGE_THEME) === 'light') document.documentElement.classList.add('light');
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isL = document.documentElement.classList.toggle('light');
+        localStorage.setItem(STORAGE_THEME, isL ? 'light' : 'dark');
+        drawDict(); drawQuiz();
+      });
+
+      const COLORS = { Y:'#FACC15', W:'#F8FAFC', R:'#DC2626', O:'#FB923C', G:'#22C55E', B:'#2563EB' };
+
+      const ALL_CASES = [
+        // 4 Headlights
+        { id:'Ua', cat:'four_hl', title:'Ua-Perm', badge:'4 Đèn pha • 1 Full 4-ô', alg:"R U' R U R U R U' R' U' R2", tip:'4 góc đã đúng (4 Đèn pha) + <b>1 mặt Full 4-ô ở phía Sau</b>. Nhìn mặt Trước: cặp cạnh giữa muốn đi sang <b>bên Trái</b>.' },
+        { id:'Ub', cat:'four_hl', title:'Ub-Perm', badge:'4 Đèn pha • 1 Full 4-ô', alg:"R2 U R U R' U' R' U' R' U R'", tip:'4 Đèn pha + <b>1 mặt Full 4-ô ở phía Sau</b>. Nhìn mặt Trước: cặp cạnh giữa muốn đi sang <b>bên Phải</b>.' },
+        { id:'H',  cat:'four_hl', title:'H-Perm (M2 = 2 lớp giữa)', badge:'4 Đèn pha • Đối diện tráo', alg:"M2 U M2 U2 M2 U M2", tip:'4 Đèn pha, 0 Full 4-ô. Cặp cạnh ở giữa <b>đối diện màu với 2 góc hai bên</b> (Đỏ↔Cam, Lá↔Dương). Nhớ đẩy M2 bằng cả 2 lớp giữa!' },
+        { id:'Z',  cat:'four_hl', title:'Z-Perm (M = 2 lớp giữa)', badge:'4 Đèn pha • Kề tráo đôi', alg:"M' U M2 U M2 U M' U2 M2 U'", tip:'4 Đèn pha, 0 Full 4-ô. Hai mặt kề nhau <b>tráo màu cạnh đôi một</b> (Trước↔Trái, Phải↔Sau).' },
+
+        // 1 Headlight (T, F, J, A)
+        { id:'T',  cat:'one_hl', title:'T-Perm', badge:'1 Đèn pha • 2 Khối 3-ô đối', alg:"R U R' U' R' F R2 U' R' U' R U R' F'", tip:'<b>1 Đèn pha bên Trái</b> + <b>2 Khối 3-ô nằm ở Trước & Sau</b>, cả hai khối đều dính sát về phía mặt Đèn pha.' },
+        { id:'F',  cat:'one_hl', title:'F-Perm', badge:'1 Full 4-ô • 0 Khối 3-ô', alg:"R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", tip:'<b>1 Thanh Full 4-ô bên Trái</b>, còn 3 mặt kia <b>trống trơn (0 Đèn pha, 0 Khối 3-ô)</b> — đừng bị 2 ô cạnh ở giữa đánh lừa!' },
+        { id:'Ja', cat:'one_hl', title:'Ja-Perm (Bản chuẩn 4x4)', badge:'1 Full 4-ô • 3 Khối 3-ô Trái', alg:"L' U' L F L' U' L U L F' L2 U L", tip:'<b>1 Thanh Full 4-ô bên Phải</b> + cả <b>3 mặt còn lại đều có Khối 3-ô nằm ở mép Trái</b>. (⚠️ Không dùng công thức Ja có bước r 2 lớp của 3x3 kẻo phá tâm!).' },
+        { id:'Jb', cat:'one_hl', title:'Jb-Perm', badge:'1 Full 4-ô • 3 Khối 3-ô Phải', alg:"R U R' F' R U R' U' R' F R2 U' R'", tip:'<b>1 Thanh Full 4-ô bên Trái</b> + cả <b>3 mặt còn lại đều có Khối 3-ô nằm ở mép Phải</b>.' },
+        { id:'Aa', cat:'one_hl', title:'Aa-Perm', badge:'1 Đèn pha • 2 Khối chụm góc', alg:"x R' U R' D2 R U' R' D2 R2 x'", tip:'<b>1 Đèn pha phía Sau</b> + <b>2 Khối 3-ô chụm chung góc Trước-Trái</b> (tạo thành cụm góc vuông lớn đối diện Đèn pha).' },
+        { id:'Ab', cat:'one_hl', title:'Ab-Perm', badge:'1 Đèn pha • 2 Khối chụm góc', alg:"x R2 D2 R U R' D2 R U' R x'", tip:'<b>1 Đèn pha bên Phải</b> + <b>2 Khối 3-ô chụm chung góc Trước-Trái</b>.' },
+
+        // R & G (1 Headlight + 1 3-Block)
+        { id:'Ra', cat:'rg', title:'Ra-Perm', badge:'1 Đèn pha • 1 Khối SÁT Đèn pha', alg:"R U' R' U' R U R D R' U' R D' R' U2 R'", tip:'Đặt <b>Đèn pha bên Trái</b>: thấy duy nhất <b>1 Khối 3-ô ở Trước-Trái (DÍNH SÁT góc Đèn pha)</b>. (Hễ khối dính sát Đèn pha là R-Perm, tách xa là G-Perm!).' },
+        { id:'Rb', cat:'rg', title:'Rb-Perm', badge:'1 Đèn pha • 1 Khối SÁT Đèn pha', alg:"R' U2 R U2 R' F R U R' U' R' F' R2", tip:'Đặt <b>Đèn pha Trước mặt</b>: thấy duy nhất <b>1 Khối 3-ô ở Trái-Trước (DÍNH SÁT ngay mép trái Đèn pha)</b>.' },
+        { id:'Ga', cat:'rg', title:'Ga-Perm', badge:'1 Đèn pha Trái • Khối Trước-Phải', alg:"R2 U R' U R' U' R U' R2 U' D R' U R D'", tip:'Đặt <b>Đèn pha bên Trái</b>: Khối 3-ô duy nhất nằm ở <b>mặt Trước, lệch sang Phải</b> (cách Đèn pha 1 viên góc).' },
+        { id:'Gb', cat:'rg', title:'Gb-Perm', badge:'1 Đèn pha Trái • Khối Phải-Sau', alg:"R' U' R U D' R2 U R' U R U' R U' R2 D", tip:'Đặt <b>Đèn pha bên Trái</b>: Khối 3-ô duy nhất nằm ở <b>mặt Phải, lệch ra Sau</b> (đối diện Đèn pha).' },
+        { id:'Gc', cat:'rg', title:'Gc-Perm', badge:'1 Đèn pha Trái • Khối Sau-Trái', alg:"R2 U' R U' R U R' U R2 U D' R U' R' D", tip:'Đặt <b>Đèn pha bên Trái</b>: Khối 3-ô duy nhất nằm ở <b>mặt Sau, lệch sang Phải (tức xa mặt Trái)</b>.' },
+        { id:'Gd', cat:'rg', title:'Gd-Perm', badge:'1 Đèn pha Trái • Khối Phải-Trước', alg:"R U R' U' D R2 U' R U' R' U R' U R2 D'", tip:'Đặt <b>Đèn pha bên Trái</b>: Khối 3-ô duy nhất nằm ở <b>mặt Phải, lệch ra Trước</b> (đối diện Đèn pha).' },
+
+        // 0 Headlights
+        { id:'E',  cat:'zero_hl', title:'E-Perm', badge:'0 Đèn pha • 0 Khối 3-ô', alg:"x' R U' R' D R U R' D' R U R' D R U' R' D' x", tip:'<b>Không có Đèn pha, không có bất kỳ Khối 3-ô nào!</b> Tất cả các mặt đều là dạng <code>A [B-B] C</code> rời rạc.' },
+        { id:'V',  cat:'zero_hl', title:'V-Perm', badge:'0 Đèn pha • 2 Khối chụm góc', alg:"R' U R' U' y R' F' R2 U' R' U R' F R F y'", tip:'<b>0 Đèn pha</b> + <b>2 Khối 3-ô chụm đầu vào chung góc Trước-Trái</b> (2 mặt Phải & Sau rời rạc hoàn toàn).' },
+        { id:'Y',  cat:'zero_hl', title:'Y-Perm', badge:'0 Đèn pha • 2 Khối kẹp 1 góc', alg:"F R U' R' U' R U R' F' R U R' U' R' F R F'", tip:'<b>0 Đèn pha</b> + <b>2 Khối 3-ô ở Trước & Phải</b> chĩa đuôi kẹp lấy <b>1 viên góc lẻ ở Trước-Phải</b>.' },
+        { id:'Na', cat:'zero_hl', title:'Na-Perm', badge:'0 Đèn pha • 4 Khối cùng bên Phải', alg:"R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", tip:'<b>0 Đèn pha</b> + <b>Cả 4 mặt đều có Khối 3-ô nằm ở mép BÊN PHẢI</b> (cùng chiều vòng tròn).' },
+        { id:'Nb', cat:'zero_hl', title:'Nb-Perm', badge:'0 Đèn pha • 4 Khối cùng bên Trái', alg:"R' U R U' R' F' U' F R U R' F R' F' R U' R", tip:'<b>0 Đèn pha</b> + <b>Cả 4 mặt đều có Khối 3-ô nằm ở mép BÊN TRÁI</b> (cùng chiều vòng tròn).' },
+
+        // 6 Disguised Parity Ghosts
+        { id:'Ma1', ghost:true, cat:'ghost', title:'👻 PLL Ma 1: 1 Đèn pha trơ trọi (0 Khối)', badge:'100% PLL PARITY', alg:"2R2 U2 2R2 Uw2 2R2 Uw2 U2 R U R' U' R' F R2 U' R' U' R U R' F'", tip:'🚨 <b>BẮT BÀI TRONG 1 GIÂY:</b> Có 1 mặt Đèn pha (Trái), nhưng 3 mặt kia <b>0 có Khối 3-ô nào cả</b>! Trên 3x3 không bao giờ tồn tại. Bắn <code>2R2 U2 2R2 Uw2 2R2 Uw2</code> xong biến thẳng về T-Perm!' },
+        { id:'Ma2', ghost:true, cat:'ghost', title:'👻 PLL Ma 2: Nhái J-Perm (Chỉ có 2 Khối 3-ô)', badge:'100% PLL PARITY', alg:"2R2 U2 2R2 Uw2 2R2 Uw2 U R U R' U' R' F R2 U' R' U' R U R' F' U", tip:'🚨 <b>NHÁI J-PERM:</b> Có 1 mặt Full 4-ô (Sau) nhưng chỉ có <b>2 mặt bên có Khối 3-ô</b>, mặt Trước rời rạc! (J-Perm thật bắt buộc cả 3 mặt đều có Khối 3-ô). Đây là Parity tráo 2 góc trước mặt!' },
+        { id:'Ma3', ghost:true, cat:'ghost', title:'👻 PLL Ma 3: Nhái A-Perm (2 Khối cầu thang)', badge:'100% PLL PARITY', alg:"2R2 U2 2R2 Uw2 2R2 Uw2 U2 x R' U R' D2 R U' R' D2 R2 x'", tip:'🚨 <b>NHÁI A-PERM:</b> Có 1 Đèn pha + 2 Khối 3-ô ở 2 mặt kề nhau, nhưng 2 khối nằm <b>lệch kiểu cầu thang</b> (<code>_BBB</code> rồi <code>_OOO</code>) chứ không chụm chung vào 1 viên góc!' },
+        { id:'Ma4', ghost:true, cat:'ghost', title:'👻 PLL Ma 4: Nhái N-Perm (4 Khối ngược chiều)', badge:'100% PLL PARITY', alg:"F R U' R' U' R U R' F' R U R' U' R' F R F' U2 R U R' U' 2R2 U2 2R2 Uw2 2R2 Uw2 U' R U' R' U2", tip:'🚨 <b>NHÁI N-PERM:</b> Cả 4 mặt đều có Khối 3-ô, nhưng mặt Trước nằm mép Trái (<code>RRRO</code>) còn mặt Phải lại nằm mép Phải (<code>BGGG</code>) — <b>ngược chiều nhau</b>! Đây là Parity tráo 2 góc chéo!' },
+        { id:'Ma5', ghost:true, cat:'ghost', title:'👻 PLL Ma 5: Nhái V / Y-Perm (Cầu thang)', badge:'100% PLL PARITY', alg:"2R2 U2 2R2 Uw2 2R2 Uw2 U2 F R U' R' U' R U R' F' R U R' U' R' F R F'", tip:'🚨 <b>NHÁI V / Y-PERM:</b> 0 Đèn pha + 2 Khối 3-ô kề nhau nhưng trượt đều cùng về 1 hướng cầu thang (không chụm góc như V, không kẹp 1 góc lẻ như Y). Bắn Parity xong ra thẳng Y-Perm!' },
+        { id:'Ma6', ghost:true, cat:'ghost', title:'👻 PLL Ma 6: Nhái H/Z-Perm (4 cạnh xoay vòng)', badge:'100% PLL PARITY', alg:"2R2 U2 2R2 Uw2 2R2 Uw2 U2 R U' R U R U R U' R' U' R2", tip:'🚨 <b>NHÁI H/Z-PERM:</b> 4 góc đúng hết (4 Đèn pha), 0 Full 4-ô, nhưng cạnh không tráo đối diện (H) và cũng không tráo từng đôi (Z). Bắn Parity + U2 ra thẳng Ua-Perm!' }
+      ];
+
+      function rotVec(p, axis, rad) {
+        const c = Math.cos(rad), s = Math.sin(rad), [x, y, z] = p;
+        if (axis === 0) return [x, y*c - z*s, y*s + z*c];
+        if (axis === 1) return [x*c + z*s, y, -x*s + z*c];
+        return [x*c - y*s, x*s + y*c, z];
+      }
+      function invertTok(t) { return t.endsWith("'") ? t.slice(0,-1) : (t.endsWith('2') ? t : t + "'"); }
+
+      function makeMoveDefs(N) {
+        const outer = N === 3 ? 0.5 : 1.0;
+        return {
+          'R':  { axis:0, cond:p=>p[0]>outer, deg:-90 },
+          '2R': { axis:0, cond:p=>p[0]>0.0 && p[0]<1.0, deg:-90 },
+          'L':  { axis:0, cond:p=>p[0]<-outer, deg:90 },
+          'M':  { axis:0, cond:p=>p[0]>-outer && p[0]<outer, deg:90 },
+          'U':  { axis:1, cond:p=>p[1]>outer, deg:-90 },
+          'Uw': { axis:1, cond:p=>p[1]>0.0, deg:-90 },
+          'D':  { axis:1, cond:p=>p[1]<-outer, deg:90 },
+          'F':  { axis:2, cond:p=>p[2]>outer, deg:-90 },
+          'B':  { axis:2, cond:p=>p[2]<-outer, deg:90 },
+          'x':  { axis:0, cond:()=>true, deg:-90 },
+          'y':  { axis:1, cond:()=>true, deg:-90 }
+        };
+      }
+
+      function buildCube(N, inverseSetupTokens, forwardStepCount, extraPreMoves) {
+        const coords = N === 3 ? [-1, 0, 1] : [-1.5, -0.5, 0.5, 1.5];
+        const maxC = coords[coords.length - 1];
+        const defs = makeMoveDefs(N);
+        const baseFaces = [
+          { n:[1,0,0], u:[0,1,0], v:[0,0,1], col:'G', cond:p=>p[0]===maxC },
+          { n:[-1,0,0], u:[0,1,0], v:[0,0,1], col:'B', cond:p=>p[0]===-maxC },
+          { n:[0,1,0], u:[1,0,0], v:[0,0,1], col:'Y', cond:p=>p[1]===maxC },
+          { n:[0,-1,0], u:[1,0,0], v:[0,0,1], col:'W', cond:p=>p[1]===-maxC },
+          { n:[0,0,1], u:[1,0,0], v:[0,1,0], col:'R', cond:p=>p[2]===maxC },
+          { n:[0,0,-1], u:[1,0,0], v:[0,1,0], col:'O', cond:p=>p[2]===-maxC }
+        ];
+        const cubies = [];
+        for (const x of coords) for (const y of coords) for (const z of coords) {
+          if (Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) === maxC) {
+            const p = [x, y, z];
+            cubies.push({
+              pos: p,
+              faces: baseFaces.map(f => ({ n:[...f.n], u:[...f.u], v:[...f.v], colKey: f.cond(p) ? f.col : null }))
+            });
+          }
+        }
+        const apply = tok => {
+          let mult = 1, base = tok;
+          if (tok.endsWith("'")) { mult = -1; base = tok.slice(0,-1); }
+          else if (tok.endsWith('2')) { mult = 2; base = tok.slice(0,-1); }
+          const d = defs[base];
+          if (!d) return;
+          const rad = (d.deg * mult * Math.PI) / 180;
+          for (const cb of cubies) {
+            if (d.cond(cb.pos)) {
+              cb.pos = rotVec(cb.pos, d.axis, rad).map(v => Math.round(v*2)/2);
+              for (const f of cb.faces) {
+                f.n = rotVec(f.n, d.axis, rad).map(v => Math.round(v));
+                f.u = rotVec(f.u, d.axis, rad).map(v => Math.round(v));
+                f.v = rotVec(f.v, d.axis, rad).map(v => Math.round(v));
+              }
+            }
+          }
+        };
+        if (extraPreMoves) extraPreMoves.forEach(apply);
+        for (let i = inverseSetupTokens.length - 1; i >= 0; i--) apply(invertTok(inverseSetupTokens[i]));
+        for (let i = 0; i < forwardStepCount; i++) apply(inverseSetupTokens[i]);
+        return { N, maxC, defs, cubies, apply };
+      }
+
+      function analyzeRim4(cube4) {
+        const m = {};
+        for (const cb of cube4.cubies) {
+          for (const f of cb.faces) {
+            if (f.colKey) {
+              const k = [
+                Math.round((cb.pos[0] + 0.5*f.n[0])*2)/2,
+                Math.round((cb.pos[1] + 0.5*f.n[1])*2)/2,
+                Math.round((cb.pos[2] + 0.5*f.n[2])*2)/2
+              ].join(',');
+              m[k] = f.colKey;
+            }
+          }
+        }
+        const cs = [-1.5, -0.5, 0.5, 1.5];
+        const faceDefs = [
+          { name:'Trái (L)', keys: cs.map(z => `-2,1.5,${z}`) },
+          { name:'Trước (F)', keys: cs.map(x => `${x},1.5,2`) },
+          { name:'Phải (R)', keys: cs.map(z => `2,1.5,${-z}`) },
+          { name:'Sau (B)', keys: cs.map(x => `${-x},1.5,-2`) }
+        ];
+        const roleByKey = {};
+        let hl = 0, b4 = 0, b3 = 0;
+        const faces = faceDefs.map(fd => {
+          const cols = fd.keys.map(k => m[k]);
+          let tag = 'Rời rạc (Bơ 2 ô giữa)', roles = ['dim','noise','noise','dim'];
+          if (cols[0]===cols[1] && cols[1]===cols[2] && cols[2]===cols[3]) {
+            tag = 'Thanh Full 4-ô'; roles = ['bar4','bar4','bar4','bar4']; b4++; hl++;
+          } else if (cols[0]===cols[1] && cols[1]===cols[2]) {
+            tag = 'Khối 3-ô (Trái)'; roles = ['blk3','blk3','blk3','dim']; b3++;
+          } else if (cols[1]===cols[2] && cols[2]===cols[3]) {
+            tag = 'Khối 3-ô (Phải)'; roles = ['dim','blk3','blk3','blk3']; b3++;
+          } else if (cols[0]===cols[3]) {
+            tag = 'Đèn pha (2 góc)'; roles = ['hl','noise','noise','hl']; hl++;
+          }
+          fd.keys.forEach((k,i) => { roleByKey[k] = roles[i]; });
+          return { name: fd.name, cols, roles, tag };
+        });
+        return { roleByKey, faces, sigText: `${hl} Đèn pha • ${b4} Full 4-ô • ${b3} Khối 3-ô` };
+      }
+
+      function renderCube(canvas, cube, sizePx, yaw, pitch, isGhost3x3, xray, rimInfo, animObj) {
+        const dpr = window.devicePixelRatio || 1;
+        if (canvas.width !== sizePx * dpr) { canvas.width = sizePx * dpr; canvas.height = sizePx * dpr; }
+        const ctx = canvas.getContext('2d');
+        ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, sizePx, sizePx);
+
+        if (isGhost3x3) {
+          ctx.fillStyle = 'rgba(239,68,68,0.12)';
+          ctx.beginPath(); ctx.roundRect(14, 34, sizePx - 28, sizePx - 68, 12); ctx.fill();
+          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.6; ctx.stroke();
+          ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('🚫 KHÔNG TỒN TẠI', sizePx/2, sizePx/2 - 12);
+          ctx.fillText('TRÊN RUBIK 3x3!', sizePx/2, sizePx/2 + 10);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif';
+          ctx.fillText('Chắc chắn 100% là PLL Parity', sizePx/2, sizePx/2 + 32);
+          ctx.restore();
+          return;
+        }
+        if (!cube) { ctx.restore(); return; }
+
+        const camDist = cube.N === 3 ? 10.5 : 13.5;
+        const fov = cube.N === 3 ? sizePx * 1.92 : sizePx * 1.98;
+        const cx = sizePx / 2, cy = sizePx / 2 + 4;
+        const camXform = pt => rotVec(rotVec(pt, 1, yaw), 0, pitch);
+        const proj = pt => { const s = fov / (camDist - pt[2]); return [cx + pt[0]*s, cy - pt[1]*s]; };
+
+        let prog = 0, act = null;
+        if (animObj) {
+          const t = Math.min(1, (performance.now() - animObj.start) / animObj.dur);
+          prog = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+          const d = cube.defs[animObj.base];
+          if (d) act = { axis:d.axis, cond:d.cond, rad:(d.deg * animObj.mult * Math.PI)/180 };
+        }
+
+        const quads = [];
+        for (const cb of cube.cubies) {
+          const isRot = act && act.cond(cb.pos);
+          const ang = isRot ? act.rad * prog : 0;
+          const pw = isRot ? rotVec(cb.pos, act.axis, ang) : cb.pos;
+          const isTop = cb.pos[1] === cube.maxC;
+
+          for (const f of cb.faces) {
+            const nw = isRot ? rotVec(f.n, act.axis, ang) : f.n;
+            const fcw = [pw[0]+0.48*nw[0], pw[1]+0.48*nw[1], pw[2]+0.48*nw[2]];
+            const fcc = camXform(fcw), nc = camXform(nw);
+            if (nc[0]*(-fcc[0]) + nc[1]*(-fcc[1]) + nc[2]*(camDist - fcc[2]) <= 0) continue;
+
+            const uw = isRot ? rotVec(f.u, act.axis, ang) : f.u;
+            const vw = isRot ? rotVec(f.v, act.axis, ang) : f.v;
+            const makeQ = r => [[-r,-r],[r,-r],[r,r],[-r,r]].map(([a,b]) => proj(camXform([
+              fcw[0]+a*uw[0]+b*vw[0], fcw[1]+a*uw[1]+b*vw[1], fcw[2]+a*uw[2]+b*vw[2]
+            ])));
+
+            const col = f.colKey ? COLORS[f.colKey] : null;
+            let alpha = 1.0, strokeHi = null;
+            if (col && xray && !animObj) {
+              if (!isTop) alpha = 0.22;
+              else if (cube.N === 4 && f.n[1] === 0 && rimInfo) {
+                const sk = [
+                  Math.round((cb.pos[0]+0.5*f.n[0])*2)/2,
+                  Math.round((cb.pos[1]+0.5*f.n[1])*2)/2,
+                  Math.round((cb.pos[2]+0.5*f.n[2])*2)/2
+                ].join(',');
+                const role = rimInfo.roleByKey[sk];
+                if (role === 'noise' || role === 'dim') alpha = 0.28;
+                else strokeHi = '#ffffff';
+              }
+            }
+            const distSq = fcc[0]*fcc[0] + fcc[1]*fcc[1] + Math.pow(camDist - fcc[2], 2);
+            quads.push({ distSq, plastic:makeQ(0.48), sticker:col ? makeQ(0.41) : null, col, alpha, strokeHi });
+          }
+        }
+        quads.sort((a,b) => b.distSq - a.distSq);
+        for (const q of quads) {
+          ctx.beginPath();
+          q.plastic.forEach(([x,y],i) => i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y));
+          ctx.closePath();
+          ctx.fillStyle = '#181a20'; ctx.fill();
+          ctx.strokeStyle = '#0f1116'; ctx.lineWidth = 0.65; ctx.stroke();
+          if (q.sticker) {
+            ctx.save(); ctx.globalAlpha = q.alpha;
+            ctx.beginPath();
+            q.sticker.forEach(([x,y],i) => i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y));
+            ctx.closePath();
+            ctx.fillStyle = q.col; ctx.fill();
+            if (q.strokeHi) { ctx.strokeStyle = q.strokeHi; ctx.lineWidth = 2.0; ctx.stroke(); }
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+      }
+
+      // ==================== LOGIC TAB 1: TỪ ĐIỂN ====================
+      let dCat = 'all', dCase = ALL_CASES[12]; // Mặc định mở Ga-Perm
+      let dStep = 0, dPlaying = false, dAnim = null;
+      let dYaw = -0.62, dPitch = 0.44;
+      let dCube3 = null, dCube4 = null, dRim = null;
+
+      function rebuildDictCubes() {
+        const toks = dCase.alg.split(' ');
+        dCube4 = buildCube(4, toks, dStep);
+        dCube3 = dCase.ghost ? null : buildCube(3, toks, dStep);
+        dRim = dStep === 0 ? analyzeRim4(dCube4) : analyzeRim4(buildCube(4, toks, 0));
+      }
+
+      function drawDict() {
+        const xray = document.getElementById('chk-xray').checked && dStep === 0;
+        renderCube(document.getElementById('dict-c3'), dCube3, 215, dYaw, dPitch, !!dCase.ghost, xray, null, dCase.ghost ? null : dAnim);
+        renderCube(document.getElementById('dict-c4'), dCube4, 235, dYaw, dPitch, false, xray, dRim, dAnim);
+      }
+
+      function renderDictList() {
+        document.querySelectorAll('#cat-filters button').forEach(b => {
+          const on = b.dataset.cat === dCat;
+          b.className = 'btn btn-sm' + (on ? ' btn-primary' : '');
+          if (!on && b.dataset.cat === 'ghost') { b.style.borderColor = 'var(--danger)'; b.style.color = 'var(--danger)'; }
+          else { b.style.borderColor = ''; b.style.color = ''; }
+        });
+        const list = document.getElementById('dict-list');
+        list.innerHTML = '';
+        ALL_CASES.filter(c => dCat === 'all' || c.cat === dCat).forEach(c => {
+          const b = document.createElement('button');
+          b.className = 'case-row-btn' + (c.ghost ? ' ghost-item' : '') + (c.id === dCase.id ? ' active' : '');
+          b.innerHTML = `<span>${c.title}</span><span style="font-size:11px;color:var(--muted)">${c.badge}</span>`;
+          b.addEventListener('click', () => selectDictCase(c));
+          list.appendChild(b);
+        });
+      }
+
+      function updateDictUI() {
+        const toks = dCase.alg.split(' ');
+        document.getElementById('d-badge').textContent = dCase.badge;
+        document.getElementById('d-title').textContent = dCase.title;
+        document.getElementById('d-sig').textContent = dRim.sigText;
+        document.getElementById('d-tip').innerHTML = dCase.tip;
+        document.getElementById('d-step-txt').textContent = `Bước ${dStep} / ${toks.length}`;
+
+        const rimEl = document.getElementById('d-rim');
+        rimEl.innerHTML = '';
+        const xray = document.getElementById('chk-xray').checked;
+        dRim.faces.forEach(fi => {
+          const card = document.createElement('div');
+          card.className = 'rim-card';
+          const row = document.createElement('div');
+          row.className = 'mini-row';
+          fi.cols.forEach((ck, idx) => {
+            const sq = document.createElement('span');
+            sq.className = 'mini-sq';
+            sq.style.background = COLORS[ck];
+            const muted = xray && (fi.roles[idx] === 'noise' || fi.roles[idx] === 'dim');
+            sq.style.opacity = muted ? '0.25' : '1';
+            if (!muted && fi.roles[idx] !== 'noise' && fi.roles[idx] !== 'dim') sq.style.outline = '1.5px solid #fff';
+            row.appendChild(sq);
+          });
+          card.innerHTML = `<div style="font-size:11px;font-weight:700">${fi.name}</div>`;
+          card.appendChild(row);
+          const tg = document.createElement('div');
+          tg.style.fontSize = '11px';
+          tg.style.color = fi.tag.startsWith('Rời') ? 'var(--muted)' : 'var(--primary)';
+          tg.style.fontWeight = fi.tag.startsWith('Rời') ? '400' : '700';
+          tg.textContent = fi.tag;
+          card.appendChild(tg);
+          rimEl.appendChild(card);
+        });
+
+        const tokWrap = document.getElementById('d-tokens');
+        tokWrap.innerHTML = '';
+        toks.forEach((t, idx) => {
+          const b = document.createElement('button');
+          b.className = 'tok-btn' + (idx === dStep - 1 ? ' cur' : (idx < dStep - 1 ? ' done' : ''));
+          b.textContent = t;
+          b.addEventListener('click', () => {
+            dPlaying = false; dAnim = null; dStep = idx + 1;
+            rebuildDictCubes(); updateDictUI(); drawDict();
+          });
+          tokWrap.appendChild(b);
+        });
+
+        document.getElementById('d-play').textContent = dPlaying ? '⏸ Tạm dừng' : (dStep >= toks.length ? '↻ Chạy lại' : '▶ Giải mẫu đồng bộ');
+      }
+
+      function selectDictCase(c) {
+        dPlaying = false; dAnim = null; dCase = c; dStep = 0;
+        dYaw = -0.62; dPitch = 0.44;
+        rebuildDictCubes(); renderDictList(); updateDictUI(); drawDict();
+      }
+
+      function dictStepForward(onDone) {
+        const toks = dCase.alg.split(' ');
+        if (dAnim || dStep >= toks.length) { dPlaying = false; updateDictUI(); return; }
+        const tok = toks[dStep++];
+        updateDictUI();
+        let mult = 1, base = tok;
+        if (tok.endsWith("'")) { mult = -1; base = tok.slice(0,-1); }
+        else if (tok.endsWith('2')) { mult = 2; base = tok.slice(0,-1); }
+        dAnim = { tok, base, mult, start:performance.now(), dur:280 };
+        const loop = () => {
+          if (!dAnim) return;
+          if (performance.now() - dAnim.start >= dAnim.dur) {
+            dCube4.apply(dAnim.tok);
+            if (dCube3) dCube3.apply(dAnim.tok);
+            dAnim = null; drawDict();
+            if (onDone) onDone();
+            return;
+          }
+          drawDict(); requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      }
+
+      document.querySelectorAll('#cat-filters button').forEach(b => b.addEventListener('click', () => { dCat = b.dataset.cat; renderDictList(); }));
+      document.getElementById('d-cam-front').addEventListener('click', () => { dYaw = -0.62; dPitch = 0.44; drawDict(); });
+      document.getElementById('d-cam-back').addEventListener('click', () => { dYaw = -0.62 + Math.PI; dPitch = 0.44; drawDict(); });
+      document.getElementById('d-reset').addEventListener('click', () => { dPlaying = false; dAnim = null; dStep = 0; rebuildDictCubes(); updateDictUI(); drawDict(); });
+      document.getElementById('d-prev').addEventListener('click', () => { dPlaying = false; dAnim = null; if (dStep > 0) dStep--; rebuildDictCubes(); updateDictUI(); drawDict(); });
+      document.getElementById('d-next').addEventListener('click', () => { dPlaying = false; if (!dAnim) dictStepForward(); });
+      document.getElementById('d-play').addEventListener('click', () => {
+        const toks = dCase.alg.split(' ');
+        if (dPlaying) { dPlaying = false; updateDictUI(); return; }
+        if (dStep >= toks.length) { dStep = 0; rebuildDictCubes(); }
+        dPlaying = true; updateDictUI();
+        const adv = () => { if (!dPlaying) return; if (dStep >= toks.length) { dPlaying = false; updateDictUI(); return; } setTimeout(() => { if (dPlaying) dictStepForward(adv); }, 60); };
+        dictStepForward(adv);
+      });
+      document.getElementById('d-copy').addEventListener('click', () => {
+        navigator.clipboard?.writeText(dCase.alg);
+        const b = document.getElementById('d-copy'); b.textContent = '✅ Đã copy';
+        setTimeout(() => { b.textContent = '📋 Copy công thức'; }, 1300);
+      });
+
+      [document.getElementById('dict-c3'), document.getElementById('dict-c4')].forEach(cv => {
+        let drag = false, lx = 0, ly = 0;
+        cv.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+        cv.addEventListener('pointermove', e => {
+          if (!drag) return;
+          dYaw += (e.clientX - lx) * 0.013;
+          dPitch = Math.max(-1.1, Math.min(1.1, dPitch + (e.clientY - ly) * 0.013));
+          lx = e.clientX; ly = e.clientY; drawDict();
+        });
+        cv.addEventListener('pointerup', () => { drag = false; });
+      });
+
+      // ==================== LOGIC TAB 2: QUIZ LUYỆN PHẢN XẠ ====================
+      const ROW1_IDS = ['Ua', 'Ub', 'H', 'Z', 'E', 'V', 'Y', 'Na', 'Nb'];
+      const ROW2_IDS = ['T', 'F', 'Ja', 'Jb', 'Aa', 'Ab', 'Ra', 'Rb', 'Ga', 'Gb', 'Gc', 'Gd'];
+      let qTarget = null, qCube4 = null, qCube3 = null, qRim = null;
+      let qYaw = -0.62, qPitch = 0.44, qAnswered = false;
+      let qCorrect = 0, qTotal = 0, qStreak = 0, qStartMs = 0, qTimerId = null;
+
+      function buildAnswerButtons() {
+        const r1 = document.getElementById('ans-row-1');
+        const r2 = document.getElementById('ans-row-2');
+        ROW1_IDS.forEach(id => {
+          const b = document.createElement('button');
+          b.className = 'ans-btn'; b.dataset.ans = id; b.textContent = id + '-Perm';
+          b.addEventListener('click', () => submitQuizAnswer(id));
+          r1.appendChild(b);
+        });
+        ROW2_IDS.forEach(id => {
+          const b = document.createElement('button');
+          b.className = 'ans-btn'; b.dataset.ans = id; b.textContent = id + '-Perm';
+          b.addEventListener('click', () => submitQuizAnswer(id));
+          r2.appendChild(b);
+        });
+        document.querySelector('#q-answers-full button[data-ans="PARITY"]').addEventListener('click', () => submitQuizAnswer('PARITY'));
+        document.querySelectorAll('#q-answers-binary button').forEach(b => {
+          b.addEventListener('click', () => submitBinaryAnswer(b.dataset.bin));
+        });
+      }
+
+      function drawQuiz() {
+        if (!qCube4) return;
+        const xray = document.getElementById('chk-xray').checked;
+        renderCube(document.getElementById('quiz-c4'), qCube4, 255, qYaw, qPitch, false, xray, qRim, null);
+        if (qAnswered) {
+          renderCube(document.getElementById('quiz-c3'), qCube3, 165, qYaw, qPitch, !!qTarget.ghost, xray, null, null);
+        }
+      }
+
+      function nextQuestion() {
+        qAnswered = false;
+        qYaw = -0.62; qPitch = 0.44;
+        document.getElementById('q-reveal-box').style.display = 'none';
+        document.querySelectorAll('.ans-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+
+        const poolMode = document.getElementById('q-pool').value;
+        document.getElementById('q-answers-full').style.display = poolMode === 'parity_check' ? 'none' : 'flex';
+        document.getElementById('q-answers-binary').style.display = poolMode === 'parity_check' ? 'grid' : 'none';
+
+        let pool = ALL_CASES;
+        if (poolMode === 'rg_only') {
+          pool = ALL_CASES.filter(c => c.cat === 'rg' || c.cat === 'ghost');
+        } else if (poolMode === 'parity_check') {
+          // Cân bằng 50% PLL thật - 50% PLL Ma Parity đúng như xác suất 4x4 thực tế!
+          const ghosts = ALL_CASES.filter(c => c.ghost);
+          const reals = ALL_CASES.filter(c => !c.ghost);
+          qTarget = Math.random() < 0.5
+            ? ghosts[Math.floor(Math.random() * ghosts.length)]
+            : reals[Math.floor(Math.random() * reals.length)];
+        }
+        if (poolMode !== 'parity_check') {
+          qTarget = pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        // Xoay ngẫu nhiên hệ mặt y và AUF U sau cùng để luyện nhận diện mọi màu như giải thật!
+        const yOpts = [[], ['y'], ['y2'], ["y'"]];
+        const uOpts = [[], ['U'], ['U2'], ["U'"]];
+        const preY = yOpts[Math.floor(Math.random() * 4)];
+        const postU = uOpts[Math.floor(Math.random() * 4)];
+
+        const toks = qTarget.alg.split(' ');
+        qCube4 = buildCube(4, toks, 0, preY);
+        postU.forEach(u => qCube4.apply(u));
+        qCube3 = qTarget.ghost ? null : buildCube(3, toks, 0, preY);
+        if (qCube3) postU.forEach(u => qCube3.apply(u));
+        qRim = analyzeRim4(qCube4);
+
+        document.getElementById('q-feedback').innerHTML = '<b>Đang tính giờ nhận diện...</b> Kéo chuột ngó các mặt bên của khối 4x4 rồi chọn đáp án!';
+        qStartMs = performance.now();
+        clearInterval(qTimerId);
+        qTimerId = setInterval(() => {
+          if (!qAnswered) {
+            document.getElementById('q-timer').textContent = ((performance.now() - qStartMs) / 1000).toFixed(1) + 's';
+          }
+        }, 100);
+        drawQuiz();
+      }
+
+      function finishQuestion(isOk, chosenLabel) {
+        qAnswered = true;
+        clearInterval(qTimerId);
+        const elapsed = ((performance.now() - qStartMs) / 1000).toFixed(2);
+        qTotal++;
+        if (isOk) { qCorrect++; qStreak++; } else { qStreak = 0; }
+        document.getElementById('q-score').textContent = `${qCorrect}/${qTotal}`;
+        document.getElementById('q-streak').textContent = qStreak;
+        document.getElementById('q-reveal-box').style.display = 'flex';
+
+        const ansTitle = qTarget.ghost ? `PLL PARITY (${qTarget.title})` : qTarget.title;
+        document.getElementById('q-feedback').innerHTML =
+          (isOk ? `✅ <b>CHÍNH XÁC (${elapsed}s)!</b> ` : `❌ <b>NHẦM RỒI (bạn chọn ${chosenLabel})!</b> `) +
+          `Đáp án là <b>${ansTitle}</b> — <span style="font-family:monospace">${qRim.sigText}</span>.<br/>` +
+          `<span style="color:var(--muted)">${qTarget.tip}</span>`;
+        drawQuiz();
+      }
+
+      function submitQuizAnswer(ansId) {
+        if (qAnswered) return;
+        const expected = qTarget.ghost ? 'PARITY' : qTarget.id;
+        const ok = ansId === expected;
+        document.querySelectorAll('#q-answers-full .ans-btn').forEach(b => {
+          if (b.dataset.ans === expected) b.classList.add('correct');
+          else if (b.dataset.ans === ansId && !ok) b.classList.add('wrong');
+        });
+        finishQuestion(ok, ansId === 'PARITY' ? 'PLL Parity' : ansId + '-Perm');
+      }
+
+      function submitBinaryAnswer(bin) {
+        if (qAnswered) return;
+        const expected = qTarget.ghost ? 'PARITY' : 'REAL';
+        const ok = bin === expected;
+        document.querySelectorAll('#q-answers-binary .ans-btn').forEach(b => {
+          if (b.dataset.bin === expected) b.classList.add('correct');
+          else if (b.dataset.bin === bin && !ok) b.classList.add('wrong');
+        });
+        finishQuestion(ok, bin === 'PARITY' ? 'Parity Ma' : 'PLL 3x3 Thật');
+      }
+
+      document.getElementById('q-next-btn').addEventListener('click', nextQuestion);
+      document.getElementById('q-pool').addEventListener('change', nextQuestion);
+      document.getElementById('q-rot-l').addEventListener('click', () => { qYaw = 0.85; drawQuiz(); });
+      document.getElementById('q-rot-f').addEventListener('click', () => { qYaw = -0.62; drawQuiz(); });
+      document.getElementById('q-rot-r').addEventListener('click', () => { qYaw = -1.95; drawQuiz(); });
+
+      const qCv = document.getElementById('quiz-c4');
+      let qDrag = false, qlx = 0, qly = 0;
+      qCv.addEventListener('pointerdown', e => { qDrag = true; qlx = e.clientX; qly = e.clientY; qCv.setPointerCapture(e.pointerId); });
+      qCv.addEventListener('pointermove', e => {
+        if (!qDrag) return;
+        qYaw += (e.clientX - qlx) * 0.013;
+        qPitch = Math.max(-1.1, Math.min(1.1, qPitch + (e.clientY - qly) * 0.013));
+        qlx = e.clientX; qly = e.clientY; drawQuiz();
+      });
+      qCv.addEventListener('pointerup', () => { qDrag = false; });
+
+      // Chuyển tab Từ điển <-> Game luyện mắt
+      document.getElementById('tab-dict').addEventListener('click', () => {
+        document.getElementById('tab-dict').classList.add('active');
+        document.getElementById('tab-quiz').classList.remove('active');
+        document.getElementById('view-dict').style.display = 'grid';
+        document.getElementById('view-quiz').style.display = 'none';
+        drawDict();
+      });
+      document.getElementById('tab-quiz').addEventListener('click', () => {
+        document.getElementById('tab-quiz').classList.add('active');
+        document.getElementById('tab-dict').classList.remove('active');
+        document.getElementById('view-dict').style.display = 'none';
+        document.getElementById('view-quiz').style.display = 'block';
+        if (!qCube4) nextQuestion(); else drawQuiz();
+      });
+
+      document.getElementById('chk-xray').addEventListener('change', () => {
+        updateDictUI(); drawDict(); drawQuiz();
+      });
+
+      buildAnswerButtons();
+      selectDictCase(ALL_CASES[12]); // Ga-Perm
+    })();
+  </script>
+</body>
+</html>
